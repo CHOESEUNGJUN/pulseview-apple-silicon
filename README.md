@@ -1,5 +1,7 @@
 # PulseView for Apple Silicon (arm64)
 
+**한국어** | [English](README.en.md)
+
 sigrok 공식 macOS 빌드는 Intel(x86_64) 전용이라 M 시리즈 맥에서는 Rosetta 로 돈다.
 이 저장소는 **PulseView + sigrok-cli 를 arm64 네이티브로 빌드한 것**과 그 빌드 스크립트다.
 라이브러리, Qt, Python, 프로토콜 디코더 132개, 오픈소스 펌웨어가 앱 안에 다 들어 있어서 Homebrew 없이 그냥 실행된다.
@@ -27,7 +29,7 @@ sigrok 공식 macOS 빌드는 Intel(x86_64) 전용이라 M 시리즈 맥에서�
 | 8채널 24MHz 로직 애널라이저 (CY7C68013A, "Saleae Logic" 클론 등) | `fx2lafw` | 없음. 펌웨어가 앱에 들어 있음 |
 | 16채널 FX2 보드 (sigrok-fx2-16ch) | `fx2lafw` | 없음 |
 | Hantek 6022BE/BL, SainSmart DDS120 등 FX2 계열 | `hantek-6xxx` / `fx2lafw` | 없음 |
-| **Saleae Logic16** (USB `21a9:1001`) | `saleae-logic16` | **펌웨어 직접 추출** (아래) |
+| **Saleae Logic16** (16채널, USB `21a9:1001`) | `saleae-logic16` | **펌웨어 직접 추출** (아래) |
 
 ### Logic16 펌웨어 직접 추출
 
@@ -91,12 +93,3 @@ sh scripts/build.sh            # 작업 폴더 ~/pulseview-arm64, 결과 ~/pulse
 - Saleae Logic16 펌웨어는 Saleae 저작물이라 포함하지 않는다. 사용자가 각자 추출한다.
 - 이 저장소는 sigrok 프로젝트, Saleae 와 관계없는 개인 빌드다. "Saleae", "Logic16" 은 Saleae 의 상표다.
 
----
-
-### English
-
-Native arm64 build of sigrok PulseView + sigrok-cli for Apple Silicon Macs (the official macOS build is x86_64 only).
-Self-contained: Qt 6, Python, 132 protocol decoders and open-source firmware (fx2lafw etc.) are inside the app.
-Download the DMG from Releases, drag to Applications, run `xattr -dr com.apple.quarantine /Applications/PulseView.app` once.
-Saleae Logic16 firmware is not redistributed: run `sh install-logic16-firmware.sh` to download Saleae Logic 1.2.10 from Saleae and extract it locally.
-Build it yourself with `sh scripts/build.sh`. GPLv3+ (see `COPYING`).
